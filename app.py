@@ -56,17 +56,7 @@ def get_weather():
         
         # Get response from the agent
         try:
-            result = agent.run(cleaned_input)
-            print(f"Agent raw result: {result}")
-            
-            # Handle the case when agent.run returns more than 2 values
-            if len(result) == 3:
-                response, follow_up, visual_data = result
-            else:
-                # Fallback for backward compatibility
-                response, follow_up = result
-                visual_data = {}
-            
+            response, follow_up, visual_data, _, _ = agent.run_conversation(cleaned_input)
             print(f"Agent response: {response}")
         except Exception as agent_error:
             print(f"Agent error: {str(agent_error)}")
@@ -185,7 +175,8 @@ def get_visual_weather():
                 'suggestions': ['New York', 'London', 'Tokyo', 'Paris', 'Sydney']
             }), 400
         
-        visual_data = agent.get_visual_weather_data(location)
+        from weather_tool import get_visual_weather_data
+        visual_data = get_visual_weather_data.run({"location": location})
         print(f"Visual weather data: {visual_data}")
         
         # Check if location was not found

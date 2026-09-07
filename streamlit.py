@@ -35,7 +35,7 @@ if prompt := st.chat_input("What is the weather in...?"):
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
             # Get the response from your weather agent
-            response, _, _ = agent.run(prompt)
+            response, _, _, _, _ = agent.run_conversation(prompt)
             # Streamlit automatically renders Markdown!
             st.markdown(response)
     
